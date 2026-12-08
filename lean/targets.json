@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-132402-9042-NotikRuzsaGolombChamber",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every prime $p$, every primitive root $h$ modulo $p$, every multiplier $u$ coprime to $N=p(p-1)$, and every largest-gap cut of the multiplied Ruzsa residue set described below, let $0=x_0<\\cdots<x_{p-2}$ be the resulting integer ruler. Is it the unique shortest real ruler in its own difference-order chamber?\n\nPrecisely, the ruler itself must belong to that chamber. For every real ruler $0=y_0<\\cdots<y_{p-2}$ in the chamber, if $y_{p-2}\\le x_{p-2}$, must $y_i=x_i$ hold for every $i$?",
+          "title": "Notik’s question on unique chamber optimality of Ruzsa Golomb rulers",
+          "value": "The question asks whether the cyclic arithmetic structure of the Ruzsa construction forces unique shortest length under the real difference-order constraints after a largest-gap cut. It tests the extent to which the chamber-optimality phenomenon for Singer rulers extends to another classical Sidon construction."
+        },
+        "zh": {
+          "statement": "对每个素数 $p$、每个模 $p$ 的原根 $h$、每个与 $N=p(p-1)$ 互素的乘子 $u$，以及下述乘后 Ruzsa 剩余类集合的每一种最大间隙切割，令 $0=x_0<\\cdots<x_{p-2}$ 为所得整数 Golomb 尺。它是否是其自身差值次序 chamber 中唯一的最短实数尺？\n\n具体而言，要求该整数尺自身属于这个 chamber。对 chamber 中任意实数尺 $0=y_0<\\cdots<y_{p-2}$，若 $y_{p-2}\\le x_{p-2}$，是否必有每个 $i$ 都满足 $y_i=x_i$？",
+          "title": "Notik 关于 Ruzsa Golomb 尺的 chamber 唯一最优性问题",
+          "value": "该问题考察 Ruzsa 构造的循环算术结构在最大间隙切割后，能否在实数差值次序约束下保证尺长唯一最优，并探究 Singer 尺的 chamber 最优性现象能否推广到另一种经典 Sidon 集构造。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Esther Notik"
+        ],
+        "locator": "§10, last bullet, printed p. 8 (Ruzsa analogue of the §7 conjecture).",
+        "path": "README.md",
+        "prior_credit": "Esther Notik posed this question in 2026, using the construction of Imre Z. Ruzsa (1993). The Omega Institute’s TrureTuring records a complete formal refutation at revision 6a8f937d37846efcc7c664305f7b5038f5239c57 in NotikBoseRuzsaChamber.result. The theorem negates the disjunction of the Bose and Ruzsa universal assertions. Right injection gives the exact refutation of the independently registered Ruzsa question.",
+        "revision": "696544fbccff0e3d59095a8298335984fc99b210",
+        "sha256": "3bb0f33d566928e0e741a68cb9d6bd2e338aab9d8a1c4e633f8cdb138fec021e"
+      },
+      "state": "preparing",
+      "target_digest": "77496d04f5dd888c7755e71b9e0579c8c95a77efc0ff9054f93a724555a9dfaf"
+    }
+  }
 }
