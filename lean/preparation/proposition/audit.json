@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The i=0 index replaces i=p−1 in Ruzsa’s printed indexing because the primitive root has period p−1. At p=2 the one residue is 1 modulo 2.",
+      "clause": "ruzsa-construction",
+      "conclusion": "The residue predicate gives the scaled Ruzsa set exactly.",
+      "definitions": "Fin (p−1) indexes one full exponent period. The natural remainder and the cast to ZMod p impose the two congruences. The first equality is multiplication by u in the cyclic modulus.",
+      "dependencies": "Uses Mathlib ZMod, natural remainder and multiplicative order. Ruzsa proves the CRT set is Sidon in Theorem 4.4.",
+      "hypotheses": "The target supplies primality, order p−1 and coprimality. The moduli p and p−1 are coprime.",
+      "nonvacuity": "At p=5, h=2 and u=1, the four residues in exponent order are 16, 17, 14 and 3.",
+      "quantifiers": "For each exponent from 0 through p−2 there is a unique CRT representative. Membership in the scaled set ranges over all such representatives.",
+      "scope_and_credit": "Imre Z. Ruzsa gives the prime-modulus construction in Acta Arithmetica (1993), Theorem 4.4, pp. 267–268, cited as Notik’s reference [15].",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The weak comparison includes every tied maximum and the cyclic formula covers the wraparound gap. For one mark the empty kept vector gives omitted gap N.",
+      "clause": "largest-gap-cut",
+      "conclusion": "The cut skips exactly one maximum gap. Its kept sums are the integer marks after translation to zero.",
+      "definitions": "Positive partial gap sums enumerate the cyclic points from start before completing one circuit. The biconditional recovers the entire residue set. The omitted gap closes the circuit and has length N minus the kept sum.",
+      "dependencies": "Uses finite sums and natural modular arithmetic. Follows the cut convention in Notik §7.",
+      "hypotheses": "The kept sum is strictly smaller than N. The omitted gap is at least as large as each kept one.",
+      "nonvacuity": "For residues 3, 14, 16, 17 modulo 20 the cyclic gaps are 11, 2, 1 and 6. Starting at 14 keeps gaps 2, 1 and 6.",
+      "quantifiers": "Every start and integral kept-gap vector satisfying the predicate enters the main implication.",
+      "scope_and_credit": "Notik §10 extends the largest-gap construction in §7 to the Ruzsa family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality at separation one is allowed. Distinct labels cannot tie in either ruler. With one mark there are no labels.",
+      "clause": "real-chamber",
+      "conclusion": "The real gap vector describes precisely a normalized 1-separated ruler in the reference difference-order chamber.",
+      "definitions": "Labelled distances are sums over half-open intervals of adjacent gaps. The first conjunct enforces distinct reference distances. The remaining inequalities impose distance from zero and unit distance between differences in the same strict order.",
+      "dependencies": "Uses Mathlib finite sums and ordered real arithmetic. The sign description comes from Definition 1 and §2.",
+      "hypotheses": "Adjacent labels force each real gap to be at least one. Detailed separation corresponds to the absolute difference inequality of Definition 1 once the sign is determined by the reference.",
+      "nonvacuity": "The reference and the shorter ruler have ordered labelled distances 1, 2, 3, 6, 7, 9 and 1, 2, 3, 5, 6, 8, respectively.",
+      "quantifiers": "Every label is an increasing index pair. The implication tests every ordered pair of labels.",
+      "scope_and_credit": "Real 1-separation and its chamber formulation are from Esther Notik’s preprint, pp. 1–2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The weak length inequality covers strictly shorter candidates and candidates tied at the reference length. With one mark both vectors are empty and the length is zero.",
+      "clause": "unique-shortest",
+      "conclusion": "Equality of gap vectors is equality of normalized mark tuples. This expresses existence and uniqueness of the specified minimum.",
+      "definitions": "The total kept gap is the last mark in zero-normalized coordinates. Cumulative sums give the mark tuple and adjacent differences recover the vector.",
+      "dependencies": "Uses finite gap sums cast into ℝ and function equality. Follows unique shortest point as stated in §7.",
+      "hypotheses": "The reference belongs to its chamber. The comparison includes each candidate whose length is at most the reference length.",
+      "nonvacuity": "At p=5, [0,2,3,8] belongs to the chamber of [0,2,3,9] and is strictly shorter.",
+      "quantifiers": "Every real kept-gap vector in the chamber is compared with the reference.",
+      "scope_and_credit": "Esther Notik’s §10 asks the Ruzsa analogue of the §7 conjecture. TrureTuring supplies the later strict counterexample.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The construction has p−1 marks and p−2 gaps, including the one-mark endpoint p=2. Quantification over all valid cuts includes ties.",
+      "clause": "family-quantifiers",
+      "conclusion": "Each resulting ruler is asserted to be the unique shortest point of its real chamber. This universal proposition is the one refuted by a counterexample.",
+      "definitions": "For prime p, orderOf generator = p−1 expresses a primitive root in ZMod p. Multipliers in ℕ represent all cyclic units because multiplication is reduced modulo p(p−1).",
+      "dependencies": "Uses Theorem 4.4 for the Ruzsa domain and construction, and Notik §§2, 7 and 10 for the chamber question.",
+      "hypotheses": "The theorem assumes primality and coprimality together with order and largest-gap admissibility. Consecutive moduli in the CRT are coprime.",
+      "nonvacuity": "The explicit p=5, h=2, u=1 maximum-gap cut satisfies every hypothesis.",
+      "quantifiers": "The proposition ranges over all primes, primitive roots, coprime multipliers, and largest-gap cuts of the scaled set.",
+      "scope_and_credit": "Esther Notik, arXiv:2611.22656v1, §10, final bullet, p. 8, poses the Ruzsa question separately from the Bose analogue and Singer conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5f8d3e0c81e56b2e8fcc84cd55dc6d994adc4551b1290e329c5772d1e1eafb5f",
+  "repository": "lean4human/L4H-20261208-132402-9042-NotikRuzsaGolombChamber",
+  "reviewer_operation": "site-review-qJ9PVKP5TT9z7yxrHGjApcddDEzXWrFLTrshHdTz_Do",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The last bullet of Notik §10 imports the claim in §7 for the specific Ruzsa family. The Ruzsa reference identifies the prime-modulus CRT construction. The clause anchors cover the scaled family and parameter scope, all largest-gap cuts, the real 1-separated difference-order chamber and uniqueness among rulers with length at most the reference length. The use of exponent representatives 0 to p−2 preserves the entire residue set. The manuscript and both language versions keep the original question in the affirmative for resolution in either direction. The source credit belongs to Notik, the construction credit to Ruzsa, and the later complete disproof credit to TrureTuring.",
+  "source_digest": "3bb0f33d566928e0e741a68cb9d6bd2e338aab9d8a1c4e633f8cdb138fec021e",
+  "target_id": "proposition"
+}

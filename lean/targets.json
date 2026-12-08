@@ -24,6 +24,30 @@
           "value": "该问题考察 Ruzsa 构造的循环算术结构在最大间隙切割后，能否在实数差值次序约束下保证尺长唯一最优，并探究 Singer 尺的 chamber 最优性现象能否推广到另一种经典 Sidon 集构造。"
         }
       },
+      "review": {
+        "boundary_cases": "Cuts include the wraparound gap and all ties for the maximum. The unit-separation threshold and equal total length are included. The prime p=2 gives a single mark, whose omitted gap is the full circumference and whose total length is zero.",
+        "correspondence": {
+          "conclusion": "The given ruler belongs to its chamber, and every real point in that chamber of length at most its length equals the given ruler.",
+          "correspondence": "The bilingual registration and frozen manuscript express the same proposition as wishpool_target_prop. CRT membership is expressed by two exact congruences. Positive partial sums enumerate the cut, and ordered distance inequalities express the chosen chamber exactly.",
+          "definitions": "Definition 1 and §2 define real 1-separation and difference-order chambers. Section 7 defines the cyclic largest-gap cut. Theorem 4.4 of Ruzsa (1993), pp. 267–268, gives the CRT construction with exponents over one period.",
+          "hypotheses": "Prime p, primitive root modulo p, unit multiplier modulo p(p−1), and any maximum cyclic gap. The normalized reference has p−1 marks.",
+          "reviewer": "site-review-qJ9PVKP5TT9z7yxrHGjApcddDEzXWrFLTrshHdTz_Do",
+          "scope": "This is the full Ruzsa-family analogue in §10. The Bose analogue and the §7 Singer conjecture have their own different cyclic sets. The paper’s question about global minimizers concerns all rulers of a given mark count.",
+          "source_statement": "Esther Notik, arXiv:2611.22656v1, §10, last bullet, printed p. 8, asks the same as §7 for the rulers of Ruzsa [15]. Section 7 ends with the unique shortest point assertion."
+        },
+        "dependencies": "The proposition imports Mathlib’s ZMod, finite sums, real arithmetic and multiplicative order. The source uses Notik Definition 1, §§2, 7 and 10, and the CRT construction in Ruzsa Theorem 4.4. The cited subsequent Lean declaration is a separate disproof.",
+        "domains": "The construction uses prime-indexed residues, natural kept gaps and real candidate gaps. Both rulers have first mark zero.",
+        "evidence": {
+          "audit_sha256": "6c06a83276b4fa6c6065cae3c83a17fa3c7c7404553dc7e57330ce800bef7cad",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5f8d3e0c81e56b2e8fcc84cd55dc6d994adc4551b1290e329c5772d1e1eafb5f"
+        },
+        "nonvacuity": "At p=5 and primitive root 2 with multiplier 1, cutting from 3 to 14 modulo 20 gives [0,2,3,9]. The candidate [0,2,3,8] has the same strict order of labelled distances and satisfies all unit inequalities.",
+        "preparer": "site-publication-696544fbccff0e3d59095a8298335984fc99b210",
+        "reviewer": "site-review-qJ9PVKP5TT9z7yxrHGjApcddDEzXWrFLTrshHdTz_Do",
+        "source_sha256": "3bb0f33d566928e0e741a68cb9d6bd2e338aab9d8a1c4e633f8cdb138fec021e",
+        "target_digest": "77496d04f5dd888c7755e71b9e0579c8c95a77efc0ff9054f93a724555a9dfaf"
+      },
       "source": {
         "authors": [
           "Esther Notik"
@@ -34,7 +58,7 @@
         "revision": "696544fbccff0e3d59095a8298335984fc99b210",
         "sha256": "3bb0f33d566928e0e741a68cb9d6bd2e338aab9d8a1c4e633f8cdb138fec021e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "77496d04f5dd888c7755e71b9e0579c8c95a77efc0ff9054f93a724555a9dfaf"
     }
   }
