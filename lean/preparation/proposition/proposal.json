@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each $i\\in\\{0,\\ldots,p-2\\}$, take the unique residue $s_i$ modulo $N$ specified by the Chinese remainder theorem:\n$s_i\\equiv i\\pmod{p-1}$ and $s_i\\equiv h^i\\pmod p$. Form the cyclic set of residues $D_u=\\{u s_i\\bmod N:0\\le i\\le p-2\\}$. Cut at any largest gap between consecutive residues in the circular order, including the wraparound gap. Read the remaining marks in cyclic order, translating the first retained mark to $0$. If largest gaps tie, every such cut is allowed. For a one-mark cyclic set the gap is the full circumference.",
+      "id": "ruzsa-construction",
+      "lean_fragment": "def NotikRuzsaResidue {p : ℕ} (generator : ZMod p) (u : ℕ) (r : Fin (p * (p - 1))) : Prop :=\n  ∃ s : Fin (p * (p - 1)), ∃ i : Fin (p - 1),\n    r.val = (u * s.val) % (p * (p - 1)) ∧ s.val % (p - 1) = i.val ∧\n      (s.val : ZMod p) = generator ^ i.val",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$s_i\\equiv i\\pmod{p-1}$ and $s_i\\equiv h^i\\pmod p$. Form the cyclic set of residues $D_u=\\{u s_i\\bmod N:0\\le i\\le p-2\\}$. Cut at any largest gap between consecutive residues in the circular order, including the wraparound gap. Read the remaining marks in cyclic order, translating the first retained mark to $0$. If largest gaps tie, every such cut is allowed. For a one-mark cyclic set the gap is the full circumference.",
+      "id": "largest-gap-cut",
+      "lean_fragment": "def NotikRuzsaLargestGapCut {N n : ℕ} (residues : Fin N → Prop) (start : Fin N)\n    (g : Fin n → ℕ) : Prop :=\n  (∀ i : Fin n, 0 < g i) ∧ notikRuzsaIntervalSum g 0 n < N ∧\n    (∀ i : Fin n, g i ≤ N - notikRuzsaIntervalSum g 0 n) ∧\n    ∀ r : Fin N, residues r ↔\n      ∃ i : Fin (n + 1), r.val = (start.val + notikRuzsaIntervalSum g 0 i.val) % N",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the reference ruler write $d_x(i,j)=x_j-x_i$ for each labelled pair $0\\le i<j\\le p-2$. These distances must be pairwise distinct. A real ruler lies in this chamber exactly when all its labelled distances satisfy $d_y(i,j)\\ge 1$, and for every two labelled pairs,\n$d_x(i,j)<d_x(k,l)$ implies $d_y(k,l)-d_y(i,j)\\ge 1$.\nThus the real marks are 1-separated in the sense of Notik’s Definition 1 and preserve the order of the reference differences. Length is the last mark, since the first mark is fixed at zero.",
+      "id": "real-chamber",
+      "lean_fragment": "def NotikRuzsaChamberOrder {A : Type} [AddCommMonoid A] [One A] [LE A] {n : ℕ}\n    (reference : Fin n → ℕ) (g : Fin n → A) : Prop :=\n  (∀ p q : NotikRuzsaLabel n, notikRuzsaDistance reference p = notikRuzsaDistance reference q → p = q) ∧\n    (∀ p : NotikRuzsaLabel n, 1 ≤ notikRuzsaDistance g p) ∧\n    ∀ p q : NotikRuzsaLabel n, notikRuzsaDistance reference p < notikRuzsaDistance reference q →\n      notikRuzsaDistance g p + 1 ≤ notikRuzsaDistance g q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Precisely, the ruler itself must belong to that chamber. For every real ruler $0=y_0<\\cdots<y_{p-2}$ in the chamber, if $y_{p-2}\\le x_{p-2}$, must $y_i=x_i$ hold for every $i$?",
+      "id": "unique-shortest",
+      "lean_fragment": "def NotikRuzsaUniqueShortest {n : ℕ} (g : Fin n → ℕ) : Prop :=\n  NotikRuzsaChamberOrder g (fun i => (g i : ℝ)) ∧\n    ∀ x : Fin n → ℝ, NotikRuzsaChamberOrder g x →\n      notikRuzsaIntervalSum x 0 n ≤ ((notikRuzsaIntervalSum g 0 n : ℕ) : ℝ) → x = fun i => (g i : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every prime $p$, every primitive root $h$ modulo $p$, every multiplier $u$ coprime to $N=p(p-1)$, and every largest-gap cut of the multiplied Ruzsa residue set described below, let $0=x_0<\\cdots<x_{p-2}$ be the resulting integer ruler. Is it the unique shortest real ruler in its own difference-order chamber?\n\nPrecisely, the ruler itself must belong to that chamber. For every real ruler $0=y_0<\\cdots<y_{p-2}$ in the chamber, if $y_{p-2}\\le x_{p-2}$, must $y_i=x_i$ hold for every $i$?",
+      "id": "family-quantifiers",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (p : ℕ), p.Prime →\n    ∀ (generator : ZMod p) (u : ℕ), orderOf generator = p - 1 →\n      u.Coprime (p * (p - 1)) →\n      ∀ (start : Fin (p * (p - 1))) (g : Fin (p - 2) → ℕ),\n        NotikRuzsaLargestGapCut (NotikRuzsaResidue generator u) start g → NotikRuzsaUniqueShortest g",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-696544fbccff0e3d59095a8298335984fc99b210",
+  "reading": {
+    "en": {
+      "contribution": "The target encodes the prime-modulus CRT construction, all scaled largest-gap cuts and the unique minimum in a real difference-order chamber. A cut at prime 5 gives the ruler [0, 2, 3, 9], and [0, 2, 3, 8] is a shorter ruler in the same chamber.",
+      "credit": "Esther Notik posed the question in the preprint dated 17 November 2026. Imre Z. Ruzsa introduced the underlying CRT construction in 1993. The Omega Institute’s TrureTuring supplies the subsequent Lean disproof.",
+      "motivation": "Notik asks whether the largest-gap chamber uniqueness conjecture for Singer rulers extends to the Ruzsa construction.",
+      "statement": "For every prime $p$, every primitive root $h$ modulo $p$, every multiplier $u$ coprime to $N=p(p-1)$, and every largest-gap cut of the multiplied Ruzsa residue set described below, let $0=x_0<\\cdots<x_{p-2}$ be the resulting integer ruler. Is it the unique shortest real ruler in its own difference-order chamber?\n\nPrecisely, the ruler itself must belong to that chamber. For every real ruler $0=y_0<\\cdots<y_{p-2}$ in the chamber, if $y_{p-2}\\le x_{p-2}$, must $y_i=x_i$ hold for every $i$?",
+      "title": "Notik’s question on unique chamber optimality of Ruzsa Golomb rulers"
+    },
+    "zh": {
+      "contribution": "Lean 目标覆盖素数情形的中国剩余定理构造、乘以任意互素乘子后的所有最大间隙切割，以及实数差值次序腔室中的唯一最短性。素数 5 给出参考尺 [0, 2, 3, 9]，同一腔室内的尺 [0, 2, 3, 8] 更短。",
+      "credit": "Esther Notik 在标注日期为 2026 年 11 月 17 日的预印本中提出问题。Imre Z. Ruzsa 于 1993 年给出所用的中国剩余定理构造。后续 Lean 否证来自 The Omega Institute 的 TrureTuring。",
+      "motivation": "Notik 询问 Singer 尺在最大间隙切割后成为自身差值次序腔室中唯一最短点的猜想，是否也适用于 Ruzsa 构造。",
+      "statement": "对每个素数 $p$、每个模 $p$ 的原根 $h$、每个与 $N=p(p-1)$ 互素的乘子 $u$，以及下述乘后 Ruzsa 剩余类集合的每一种最大间隙切割，令 $0=x_0<\\cdots<x_{p-2}$ 为所得整数 Golomb 尺。它是否是其自身差值次序 chamber 中唯一的最短实数尺？\n\n具体而言，要求该整数尺自身属于这个 chamber。对 chamber 中任意实数尺 $0=y_0<\\cdots<y_{p-2}$，若 $y_{p-2}\\le x_{p-2}$，是否必有每个 $i$ 都满足 $y_i=x_i$？",
+      "title": "Notik 关于 Ruzsa Golomb 尺的 chamber 唯一最优性问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-132402-9042-NotikRuzsaGolombChamber",
+  "review_scope": {
+    "boundary_cases": "Cuts include the wraparound gap and all ties for the maximum. The unit-separation threshold and equal total length are included. The prime p=2 gives a single mark, whose omitted gap is the full circumference and whose total length is zero.",
+    "correspondence": {
+      "conclusion": "The given ruler belongs to its chamber, and every real point in that chamber of length at most its length equals the given ruler.",
+      "correspondence": "The bilingual registration and frozen manuscript express the same proposition as wishpool_target_prop. CRT membership is expressed by two exact congruences. Positive partial sums enumerate the cut, and ordered distance inequalities express the chosen chamber exactly.",
+      "definitions": "Definition 1 and §2 define real 1-separation and difference-order chambers. Section 7 defines the cyclic largest-gap cut. Theorem 4.4 of Ruzsa (1993), pp. 267–268, gives the CRT construction with exponents over one period.",
+      "hypotheses": "Prime p, primitive root modulo p, unit multiplier modulo p(p−1), and any maximum cyclic gap. The normalized reference has p−1 marks.",
+      "reviewer": "site-review-qJ9PVKP5TT9z7yxrHGjApcddDEzXWrFLTrshHdTz_Do",
+      "scope": "This is the full Ruzsa-family analogue in §10. The Bose analogue and the §7 Singer conjecture have their own different cyclic sets. The paper’s question about global minimizers concerns all rulers of a given mark count.",
+      "source_statement": "Esther Notik, arXiv:2611.22656v1, §10, last bullet, printed p. 8, asks the same as §7 for the rulers of Ruzsa [15]. Section 7 ends with the unique shortest point assertion."
+    },
+    "dependencies": "The proposition imports Mathlib’s ZMod, finite sums, real arithmetic and multiplicative order. The source uses Notik Definition 1, §§2, 7 and 10, and the CRT construction in Ruzsa Theorem 4.4. The cited subsequent Lean declaration is a separate disproof.",
+    "domains": "The construction uses prime-indexed residues, natural kept gaps and real candidate gaps. Both rulers have first mark zero.",
+    "nonvacuity": "At p=5 and primitive root 2 with multiplier 1, cutting from 3 to 14 modulo 20 gives [0,2,3,9]. The candidate [0,2,3,8] has the same strict order of labelled distances and satisfies all unit inequalities.",
+    "preparer": "site-publication-696544fbccff0e3d59095a8298335984fc99b210",
+    "reviewer": "site-review-qJ9PVKP5TT9z7yxrHGjApcddDEzXWrFLTrshHdTz_Do",
+    "source_sha256": "3bb0f33d566928e0e741a68cb9d6bd2e338aab9d8a1c4e633f8cdb138fec021e",
+    "target_digest": "77496d04f5dd888c7755e71b9e0579c8c95a77efc0ff9054f93a724555a9dfaf"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Esther Notik"
+    ],
+    "locator": "§10, last bullet, printed p. 8 (Ruzsa analogue of the §7 conjecture).",
+    "path": "README.md",
+    "prior_credit": "Esther Notik posed this question in 2026, using the construction of Imre Z. Ruzsa (1993). The Omega Institute’s TrureTuring records a complete formal refutation at revision 6a8f937d37846efcc7c664305f7b5038f5239c57 in NotikBoseRuzsaChamber.result. The theorem negates the disjunction of the Bose and Ruzsa universal assertions. Right injection gives the exact refutation of the independently registered Ruzsa question.",
+    "revision": "696544fbccff0e3d59095a8298335984fc99b210",
+    "sha256": "3bb0f33d566928e0e741a68cb9d6bd2e338aab9d8a1c4e633f8cdb138fec021e"
+  },
+  "source_digest": "3bb0f33d566928e0e741a68cb9d6bd2e338aab9d8a1c4e633f8cdb138fec021e",
+  "sources": {
+    "README.md": {
+      "sha256": "3bb0f33d566928e0e741a68cb9d6bd2e338aab9d8a1c4e633f8cdb138fec021e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Field.ZMod\nimport Mathlib.Data.Fintype.BigOperators\nimport Mathlib.Basic.Real.Basic\nimport Mathlib.GroupTheory.OrderOfElement\n\nopen scoped BigOperators\n\n/-- The labelled distances are indexed by increasing pairs of mark indices. -/\ndef NotikRuzsaLabel (n : ℕ) : Type := {p : Fin (n + 1) × Fin (n + 1) // p.1 < p.2}\n\nprivate instance (n : ℕ) : Fintype (NotikRuzsaLabel n) :=\n  inferInstanceAs (Fintype {p : Fin (n + 1) × Fin (n + 1) // p.1 < p.2})\n\nprivate instance (n : ℕ) : DecidableEq (NotikRuzsaLabel n) :=\n  inferInstanceAs (DecidableEq {p : Fin (n + 1) × Fin (n + 1) // p.1 < p.2})\n\n/-- The sum of kept gaps starting at mark `i` and ending at mark `j`. -/\ndef notikRuzsaIntervalSum {A : Type} [AddCommMonoid A] {n : ℕ} (g : Fin n → A) (i j : ℕ) : A :=\n  ∑ k : Fin n, if i ≤ k.val ∧ k.val < j then g k else 0\n\n/-- The labelled distance from the first mark of the pair to the second. -/\ndef notikRuzsaDistance {A : Type} [AddCommMonoid A] {n : ℕ} (g : Fin n → A) (p : NotikRuzsaLabel n) : A :=\n  notikRuzsaIntervalSum g p.val.1.val p.val.2.val\n\n/-- The reference distances are distinct. The candidate has unit separation from zero\nand between distances in the reference order. -/\ndef NotikRuzsaChamberOrder {A : Type} [AddCommMonoid A] [One A] [LE A] {n : ℕ}\n    (reference : Fin n → ℕ) (g : Fin n → A) : Prop :=\n  (∀ p q : NotikRuzsaLabel n, notikRuzsaDistance reference p = notikRuzsaDistance reference q → p = q) ∧\n    (∀ p : NotikRuzsaLabel n, 1 ≤ notikRuzsaDistance g p) ∧\n    ∀ p q : NotikRuzsaLabel n, notikRuzsaDistance reference p < notikRuzsaDistance reference q →\n      notikRuzsaDistance g p + 1 ≤ notikRuzsaDistance g q\n\n/-- The reference distances are distinct, and the reference is the only shortest point\nof its real chamber. The first mark is fixed at zero in gap coordinates. -/\ndef NotikRuzsaUniqueShortest {n : ℕ} (g : Fin n → ℕ) : Prop :=\n  NotikRuzsaChamberOrder g (fun i => (g i : ℝ)) ∧\n    ∀ x : Fin n → ℝ, NotikRuzsaChamberOrder g x →\n      notikRuzsaIntervalSum x 0 n ≤ ((notikRuzsaIntervalSum g 0 n : ℕ) : ℝ) → x = fun i => (g i : ℝ)\n\n/-- The cut starts at a member of the cyclic set. The omitted gap has size\n`N - notikRuzsaIntervalSum g 0 n` and is at least as large as every kept gap. -/\ndef NotikRuzsaLargestGapCut {N n : ℕ} (residues : Fin N → Prop) (start : Fin N)\n    (g : Fin n → ℕ) : Prop :=\n  (∀ i : Fin n, 0 < g i) ∧ notikRuzsaIntervalSum g 0 n < N ∧\n    (∀ i : Fin n, g i ≤ N - notikRuzsaIntervalSum g 0 n) ∧\n    ∀ r : Fin N, residues r ↔\n      ∃ i : Fin (n + 1), r.val = (start.val + notikRuzsaIntervalSum g 0 i.val) % N\n\n/-- After multiplication by `u`, a Ruzsa residue comes from a CRT solution\nwith residue `i` modulo `p - 1` and residue `generator ^ i` modulo `p`. -/\ndef NotikRuzsaResidue {p : ℕ} (generator : ZMod p) (u : ℕ) (r : Fin (p * (p - 1))) : Prop :=\n  ∃ s : Fin (p * (p - 1)), ∃ i : Fin (p - 1),\n    r.val = (u * s.val) % (p * (p - 1)) ∧ s.val % (p - 1) = i.val ∧\n      (s.val : ZMod p) = generator ^ i.val\n\n/-- The Ruzsa assertion over every prime modulus and choice of primitive root. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (p : ℕ), p.Prime →\n    ∀ (generator : ZMod p) (u : ℕ), orderOf generator = p - 1 →\n      u.Coprime (p * (p - 1)) →\n      ∀ (start : Fin (p * (p - 1))) (g : Fin (p - 2) → ℕ),\n        NotikRuzsaLargestGapCut (NotikRuzsaResidue generator u) start g → NotikRuzsaUniqueShortest g\n",
+    "state": "preparing",
+    "target_digest": "77496d04f5dd888c7755e71b9e0579c8c95a77efc0ff9054f93a724555a9dfaf"
+  },
+  "target_id": "proposition"
+}
